@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="椰子水 Bot 公开玩家数据、排行榜与玩法统计。">
+    <meta name="theme-color" content="#eef1f4">
+    <meta property="og:title" content="椰子壳 - 玩家数据站">
+    <meta property="og:description" content="诸神愚戏 WIKI · 椰子水寰宇公开档案">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/images/og.png">
+    <meta property="og:image:width" content="1731">
+    <meta property="og:image:height" content="909">
+    <title>椰子壳玩家数据站</title>
+    <link rel="icon" href="https://cdn.mueoo.com/Pic/logo.png">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/layout.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <script defer src="./assets/data/snapshot.js"></script>
+    <script defer src="./assets/js/app.bundle.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+    <div class="site-shell">
+      <header class="site-header glass-panel">
+        <a class="brand" href="#top" aria-label="返回数据站首页">
+          <img class="brand-logo" src="https://cdn.mueoo.com/Pic/logo.png" alt="" aria-hidden="true">
+          <span>
+            <strong>椰子壳 - 玩家数据站</strong>
+            <small>COCONUT SHELL · PUBLIC ARCHIVE</small>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="站内导航">
+          <a href="#overview">数据总览</a>
+          <a href="#rankings">排行榜</a>
+          <a href="#players">玩家档案</a>
+        </nav>
+        <button id="refresh-button" class="button button-secondary" type="button">
+          <span aria-hidden="true">↻</span> 刷新数据
+        </button>
+      </header>
+
+      <main id="main-content">
+        <section id="top" class="hero glass-panel" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">诸神愚戏WIKI · 椰子水寰宇档案</p>
+            <h1 id="hero-title">让每一份旅途，<br><span>都有迹可循。</span></h1>
+            <p class="hero-description">
+              浏览已授权公开的玩家档案、信仰身份、玩法履历与实时榜单。本站数据由椰子水 Bot 定期生成并发布。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#players">查找玩家</a>
+              <a class="button button-ghost" href="#rankings">查看榜单</a>
+            </div>
+          </div>
+          <aside class="data-pulse" aria-label="数据同步状态">
+            <div class="status-row">
+              <span id="connection-dot" class="status-dot is-loading" aria-hidden="true"></span>
+              <span id="connection-label">正在连接数据源</span>
+            </div>
+            <div class="pulse-main">
+              <small>当前数据版本</small>
+              <strong id="data-version">—</strong>
+            </div>
+            <dl class="pulse-meta">
+              <div><dt>最后更新</dt><dd id="generated-at">—</dd></div>
+              <div><dt>公开玩家</dt><dd id="player-total">—</dd></div>
+              <div><dt>数据来源</dt><dd id="source-name">椰子水Bot数据</dd></div>
+            </dl>
+          </aside>
+        </section>
+
+        <div id="site-notice" class="site-notice" role="status" aria-live="polite" hidden></div>
+
+        <section id="overview" class="page-section" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PUBLIC DATA OVERVIEW</p>
+              <h2 id="overview-title">寰宇概览</h2>
+            </div>
+            <p>所有数值均来自当前公开数据版本</p>
+          </div>
+          <div id="summary-grid" class="summary-grid" aria-live="polite">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+          <div id="game-grid" class="game-grid" aria-label="核心玩法统计"></div>
+        </section>
+
+        <section id="rankings" class="page-section glass-panel section-panel" aria-labelledby="rankings-title">
+          <div class="section-heading section-heading-compact">
+            <div>
+              <p class="eyebrow">HONOR RANKINGS</p>
+              <h2 id="rankings-title">公开榜单</h2>
+            </div>
+            <div id="ranking-tabs" class="segmented-control" role="tablist" aria-label="榜单类型">
+              <button type="button" role="tab" data-ranking="coins" aria-selected="true">金币</button>
+              <button type="button" role="tab" data-ranking="ascension" aria-selected="false">登神分</button>
+              <button type="button" role="tab" data-ranking="ladder" aria-selected="false">觐见之梯</button>
+            </div>
+          </div>
+          <div id="ranking-content" class="ranking-content" role="tabpanel" aria-live="polite"></div>
+        </section>
+
+        <section id="players" class="page-section" aria-labelledby="players-title">
+          <div class="section-heading players-heading">
+            <div>
+              <p class="eyebrow">PLAYER ARCHIVES</p>
+              <h2 id="players-title">玩家档案</h2>
+            </div>
+            <p id="player-result-count">等待载入公开档案</p>
+          </div>
+
+          <form id="player-filters" class="filter-bar glass-panel" role="search">
+            <label class="search-field">
+              <span class="visually-hidden">搜索玩家</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="player-search" type="search" autocomplete="off" placeholder="搜索昵称、QQ、信仰、称号……">
+            </label>
+            <label>
+              <span class="visually-hidden">按信仰筛选</span>
+              <select id="faith-filter"><option value="">全部信仰</option></select>
+            </label>
+            <label>
+              <span class="visually-hidden">排序方式</span>
+              <select id="player-sort">
+                <option value="gold">金币从高到低</option>
+                <option value="ascension">登神分从高到低</option>
+                <option value="audience">觐见分从高到低</option>
+                <option value="name">昵称排序</option>
+              </select>
+            </label>
+          </form>
+
+          <div id="player-grid" class="player-grid" aria-live="polite"></div>
+          <div class="player-load-more">
+            <button id="player-load-more" class="button button-secondary" type="button" hidden>
+              再加载 20 个玩家
+            </button>
+          </div>
+          <div id="empty-state" class="empty-state glass-panel" hidden>
+            <strong>没有找到相符的公开档案</strong>
+            <p>换一个昵称、QQ、信仰或称号试试。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>椰子壳玩家数据站</strong>
+          <p>仅展示玩家主动授权公开的数据。历史有效期内的公开版本可能继续留档。</p>
+        </div>
+        <div class="footer-meta">
+          <a id="manifest-link" href="https://cdn.zsyxwiki.top/data/manifest.json" target="_blank" rel="noreferrer">数据索引</a>
+          <span>诸神愚戏WIKI</span>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="player-dialog" class="player-dialog" aria-labelledby="dialog-player-name">
+      <div class="dialog-surface">
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="关闭玩家档案">×</button>
+        <div id="player-detail"></div>
+      </div>
+    </dialog>
+
+    <noscript>
+      <div class="noscript-notice">此数据站需要启用 JavaScript 才能读取公开数据索引。</div>
+    </noscript>
+  </body>
+</html>
