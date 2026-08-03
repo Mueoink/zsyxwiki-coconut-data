@@ -222,6 +222,12 @@
   margin-top: 13px;
 }
 
+.community-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
 .player-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -239,70 +245,11 @@
   min-width: 220px;
 }
 
-.version-switcher {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.72fr) minmax(420px, 1.28fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
-  margin-top: 82px;
-  padding: 30px 34px;
-  border-radius: 22px;
-}
-
-.version-switcher h2 {
-  margin: 0;
-  font-family: "Songti SC", "Noto Serif SC", serif;
-  font-size: 25px;
-  line-height: 1.35;
-}
-
-.version-switcher-copy > p:last-child {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.version-form label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.version-form-controls {
-  display: grid;
-  grid-template-columns: minmax(190px, 1fr) auto auto;
-  gap: 8px;
-}
-
-.version-form input {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 13px;
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.78);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-
-#version-help {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-#version-help.is-error { color: #a44f55; }
-
 .site-footer {
   display: flex;
   justify-content: space-between;
   gap: 30px;
-  margin-top: 34px;
+  margin-top: 78px;
   padding: 25px 4px 8px;
   color: var(--muted);
   border-top: 1px solid var(--line-strong);

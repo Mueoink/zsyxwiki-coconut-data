@@ -10,12 +10,10 @@ import {
   renderPlayers,
 } from "./components/players.js";
 import { renderPlayerDetail } from "./components/player-detail.js";
+import { renderCommunity } from "./components/community.js";
 
 const PLAYER_PAGE_SIZE = 20;
-const HISTORY_VERSION_PATTERN = /^\d{17}$/;
 let visiblePlayerLimit = PLAYER_PAGE_SIZE;
-let activeManifestUrl = SITE_CONFIG.manifestUrl;
-let activeHistoryVersion = null;
 
 const refs = {
   refreshButton: document.getElementById("refresh-button"),
@@ -29,6 +27,7 @@ const refs = {
   notice: document.getElementById("site-notice"),
   summaryGrid: document.getElementById("summary-grid"),
   gameGrid: document.getElementById("game-grid"),
+  communityGrid: document.getElementById("community-grid"),
   rankingTabs: document.getElementById("ranking-tabs"),
   rankingContent: document.getElementById("ranking-content"),
   search: document.getElementById("player-search"),
@@ -41,17 +40,12 @@ const refs = {
   dialog: document.getElementById("player-dialog"),
   dialogClose: document.getElementById("dialog-close"),
   playerDetail: document.getElementById("player-detail"),
-  manifestLink: document.getElementById("manifest-link"),
-  versionForm: document.getElementById("version-form"),
-  historyVersion: document.getElementById("history-version"),
-  versionHelp: document.getElementById("version-help"),
-  latestVersion: document.getElementById("latest-version"),
 };
 
 setFilters({ ranking: SITE_CONFIG.defaultRanking, sort: SITE_CONFIG.defaultSort });
 refs.sort.value = SITE_CONFIG.defaultSort;
 
-refs.refreshButton.addEventListener("click", () => loadData(true, activeManifestUrl, activeHistoryVersion));
+refs.refreshButton.addEventListener("click", () => loadData(true));
 refs.search.addEventListener("input", () => updatePlayerFilters({ query: refs.search.value }));
 refs.faithFilter.addEventListener("change", () => updatePlayerFilters({ faith: refs.faithFilter.value }));
 refs.sort.addEventListener("change", () => updatePlayerFilters({ sort: refs.sort.value }));
@@ -64,22 +58,6 @@ refs.rankingTabs.addEventListener("click", (event) => {
   if (!button) return;
   setFilters({ ranking: button.dataset.ranking });
 });
-refs.versionForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const version = refs.historyVersion.value.trim();
-  if (!HISTORY_VERSION_PATTERN.test(version)) {
-    setVersionHelp("请输入完整的 17 位数字版本号。", true);
-    refs.historyVersion.focus();
-    return;
-  }
-  setVersionHelp("正在读取历史版本……", false);
-  loadData(true, `${SITE_CONFIG.historicalManifestBaseUrl}manifest.${version}.json`, version);
-});
-refs.latestVersion.addEventListener("click", () => {
-  refs.historyVersion.value = "";
-  setVersionHelp("正在返回最新公开数据……", false);
-  loadData(true, SITE_CONFIG.manifestUrl, null);
-});
 refs.dialogClose.addEventListener("click", () => refs.dialog.close());
 refs.dialog.addEventListener("click", (event) => {
   if (event.target === refs.dialog) refs.dialog.close();
@@ -88,12 +66,12 @@ refs.dialog.addEventListener("click", (event) => {
 subscribe(render);
 loadData(false);
 
-async function loadData(manualRefresh, manifestUrl = activeManifestUrl, historyVersion = activeHistoryVersion) {
+async function loadData(manualRefresh) {
   visiblePlayerLimit = PLAYER_PAGE_SIZE;
   const previousData = getState().data;
   setState({ status: "loading", error: null });
   const snapshot = getEmbeddedSnapshot();
-  if (window.location.protocol === "file:" && !historyVersion) {
+  if (window.location.protocol === "file:") {
     if (!snapshot) {
       setState({ status: "error", data: null, dataMode: null, error: "本地数据快照不存在" });
       showNotice("本地数据快照不存在，请重新生成静态发布文件。", true);
@@ -105,28 +83,16 @@ async function loadData(manualRefresh, manifestUrl = activeManifestUrl, historyV
     return;
   }
   try {
-    const data = await loadPublicData(manifestUrl, SITE_CONFIG.requestTimeoutMs);
-    activeManifestUrl = manifestUrl;
-    activeHistoryVersion = historyVersion;
-    refs.manifestLink.href = manifestUrl;
-    refs.historyVersion.value = historyVersion || "";
+    const data = await loadPublicData(SITE_CONFIG.manifestUrl, SITE_CONFIG.requestTimeoutMs);
     populateFaithFilter(refs.faithFilter, data.players);
     setState({ status: "ready", data, dataMode: "live", error: null });
-    setVersionHelp(historyVersion
-      ? `正在展示历史版本 ${historyVersion}。`
-      : "当前正在展示最新公开数据。", false);
-    if (manualRefresh) showNotice(historyVersion
-      ? `已切换至历史版本 ${historyVersion}。`
-      : "已读取最新公开数据。", false);
+    if (manualRefresh) showNotice("已读取最新公开数据。", false);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     const fallback = previousData || snapshot;
     if (fallback) {
       populateFaithFilter(refs.faithFilter, fallback.players);
       setState({ status: "ready", data: fallback, dataMode: previousData ? getState().dataMode : "snapshot", error: message });
-      setVersionHelp(historyVersion
-        ? `无法读取历史版本 ${historyVersion}，页面仍保留原有数据。`
-        : "实时数据暂不可用，页面正在展示可用的备用数据。", true);
       showNotice(previousData
         ? `目标数据读取失败，已保留当前页面：${message}`
         : `实时数据暂不可用，已自动切换到随网站发布的数据快照：${message}`, true);
@@ -143,12 +109,13 @@ function render(state) {
 
   const { manifest, players } = state.data;
   refs.dataVersion.textContent = manifest.dataVersion;
-  refs.dataVersionLabel.textContent = activeHistoryVersion ? "历史数据版本" : "当前数据版本";
+  refs.dataVersionLabel.textContent = "当前数据版本";
   refs.generatedAt.textContent = formatDateTime(manifest.generatedAt);
   refs.playerTotal.textContent = formatNumber(players.length);
   refs.sourceName.textContent = manifest.source?.name || "椰子水Bot数据";
 
   renderOverview(refs.summaryGrid, refs.gameGrid, state.data);
+  renderCommunity(refs.communityGrid, players);
   updateRankingTabs(state.filters.ranking);
   renderRanking(
     refs.rankingContent,
@@ -180,19 +147,12 @@ function renderConnectionState(state) {
   refs.connectionDot.className = `status-dot is-${state.status === "idle" ? "loading" : state.status}`;
   refs.connectionLabel.textContent = state.status === "ready" && state.dataMode === "snapshot"
     ? "正在展示本地数据快照"
-    : state.status === "ready" && activeHistoryVersion
-      ? `正在展示历史版本 ${activeHistoryVersion}`
     : ({
     idle: "等待连接数据源",
     loading: "正在同步公开数据",
     ready: "数据源连接正常",
     error: "数据源连接异常",
   }[state.status]);
-}
-
-function setVersionHelp(message, isError) {
-  refs.versionHelp.textContent = message;
-  refs.versionHelp.classList.toggle("is-error", isError);
 }
 
 function updateRankingTabs(activeRanking) {

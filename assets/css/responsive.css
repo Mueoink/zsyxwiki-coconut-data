@@ -23,11 +23,7 @@
   .summary-grid { grid-template-columns: repeat(2, 1fr); }
   .ranking-list { grid-template-columns: repeat(2, 1fr); }
   .player-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .version-switcher {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
+  .community-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 700px) {
@@ -82,8 +78,9 @@
 
   .summary-grid,
   .game-grid,
-  .ranking-list,
-  .player-grid {
+    .ranking-list,
+  .player-grid,
+  .community-grid {
     grid-template-columns: 1fr;
   }
 
@@ -106,23 +103,13 @@
   .player-card { padding: 16px; }
   .player-card-foot { gap: 10px; }
 
-  .version-switcher {
-    margin-top: 58px;
-    padding: 24px 18px;
-  }
-
-  .version-form-controls {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .version-form-controls input { grid-column: 1 / -1; }
-
   .dialog-surface { padding: 20px 14px; }
   .detail-header { align-items: flex-start; gap: 13px; padding-right: 38px; }
   .detail-header .player-avatar { width: 70px; height: 70px; border-radius: 19px; }
   .detail-header h2 { font-size: 23px; }
   .detail-stat-grid { grid-template-columns: repeat(2, 1fr); }
   .detail-games { grid-template-columns: 1fr; }
+  .detail-community-grid { grid-template-columns: 1fr; }
 
   .site-footer {
     display: block;
@@ -144,7 +131,6 @@
   .search-field { grid-column: auto; }
   .player-dialog { width: calc(100% - 12px); max-height: calc(100dvh - 12px); }
   .dialog-surface { max-height: calc(100dvh - 12px); }
-  .version-form-controls { grid-template-columns: 1fr; }
-  .version-form-controls input { grid-column: auto; }
-  .version-form-controls .button { width: 100%; }
+  .collection-category-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .collection-category-head span { text-align: left; }
 }

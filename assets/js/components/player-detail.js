@@ -34,6 +34,7 @@ export function renderPlayerDetail(target, player, avatarBaseUrl) {
       detailStat("金币", player.scores?.gold),
     ]),
     gameSection(player),
+    communitySection(player),
     titlesSection(player.titles || []),
     inventorySection(player.inventory || []),
   ]);
@@ -48,6 +49,8 @@ function detailBadges(player) {
     badges.push(badge(`${player.identities.subgod.faith}·${player.identities.subgod.godName}`, "badge-subgod"));
   }
   if (player.class) badges.push(badge(`${player.class.type} · ${player.class.name}`, "badge-class"));
+  if (player.club?.isMember) badges.push(badge("俱乐部会员", "badge-club"));
+  if (player.support?.totalContribution > 0) badges.push(badge("爱发电支持者", "badge-support"));
   badges.push(badge(`弃誓 ${formatNumber(player.scores?.abandonCount)} 次`, ""));
   return badges;
 }
@@ -103,6 +106,65 @@ function detailGame(name, rows) {
   return element("article", { className: "detail-game" }, [
     element("strong", { text: name }),
     list,
+  ]);
+}
+
+function communitySection(player) {
+  const support = player.support;
+  const club = player.club || {};
+  const collection = player.collection || {};
+  const collectionTotal = (collection.normalTotal || 0) + (collection.limitedTotal || 0);
+  const collectionRate = collectionTotal > 0 ? (collection.totalCollected || 0) / collectionTotal : 0;
+  const categoryContents = (collection.categories || []).map((category) =>
+    element("article", { className: "collection-category" }, [
+      element("div", { className: "collection-category-head" }, [
+        element("strong", { text: category.name }),
+        element("span", {
+          text: `常规 ${formatNumber(category.collected)}/${formatNumber(category.total)} · 限定 ${formatNumber(category.limitedCollected)}/${formatNumber(category.limitedTotal)}`,
+        }),
+      ]),
+      element("div", { className: "collection-items" }, category.items?.length
+        ? category.items.map((item) => element("span", { text: item }))
+        : [element("small", { text: "暂无点亮条目" })]),
+    ]));
+
+  return section("社区与收藏", "公开贡献记录", [
+    element("div", { className: "detail-community-grid" }, [
+      detailCommunityCard("爱发电支持", support ? [
+        ["累计贡献", `¥ ${formatNumber(support.totalContribution)}`],
+        ["确认订单", `${formatNumber(support.orderCount)} 笔`],
+        ["椰子水奖励", support.coconutRewardClaimed ? "已领取" : "未领取"],
+        ["WIKI贡献资格", support.wikiQualified ? "已获得" : "未获得"],
+      ] : [["支持记录", "暂无公开记录"]]),
+      detailCommunityCard("俱乐部记录", [
+        ["当前状态", club.isMember ? "会员" : "非会员"],
+        ["累计续费", `${formatNumber(club.renewalCount)} 次`],
+        ["贡献金币", formatNumber(club.goldContributed)],
+        ["贡献登神分", formatNumber(club.scoreContributed)],
+      ]),
+      detailCommunityCard("图鉴进度", [
+        ["综合进度", percent(collectionRate)],
+        ["常规图鉴", `${formatNumber(collection.normalCollected)}/${formatNumber(collection.normalTotal)}`],
+        ["限定图鉴", `${formatNumber(collection.limitedCollected)}/${formatNumber(collection.limitedTotal)}`],
+        ["累计点亮", `${formatNumber(collection.totalCollected)} 项`],
+      ]),
+    ]),
+    element("div", { className: "collection-progress", attrs: { "aria-label": `图鉴完成度 ${percent(collectionRate)}` } }, [
+      element("span", { attrs: { style: `width:${Math.max(0, Math.min(100, collectionRate * 100))}%` } }),
+    ]),
+    element("div", { className: "collection-category-grid" }, categoryContents.length
+      ? categoryContents
+      : [element("span", { className: "badge", text: "暂无公开图鉴信息" })]),
+  ]);
+}
+
+function detailCommunityCard(name, rows) {
+  return element("article", { className: "detail-community-card" }, [
+    element("strong", { text: name }),
+    element("dl", {}, rows.map(([label, value]) => element("div", {}, [
+      element("dt", { text: label }),
+      element("dd", { text: value }),
+    ]))),
   ]);
 }
 

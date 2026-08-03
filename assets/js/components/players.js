@@ -103,6 +103,8 @@ function identityBadges(player) {
     badges.push(badge(`${player.identities.subgod.faith}·${player.identities.subgod.godName}`, "badge-subgod"));
   }
   if (player.class) badges.push(badge(`${player.class.type} · ${player.class.name}`, "badge-class"));
+  if (player.club?.isMember) badges.push(badge("椰子水俱乐部会员", "badge-club"));
+  if (player.support?.totalContribution > 0) badges.push(badge("爱发电支持者", "badge-support"));
   return badges;
 }
 
