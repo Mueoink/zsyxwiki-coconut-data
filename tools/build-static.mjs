@@ -63,14 +63,23 @@ await updateAssetVersion();
 console.log(`静态网站已生成，数据版本：${manifest.dataVersion}，玩家：${snapshot.players.length}`);
 
 async function updateAssetVersion() {
-  const bundle = await readFile(path.join(siteRoot, "assets/js/app.bundle.js"));
-  const snapshot = await readFile(path.join(siteRoot, "assets/data/snapshot.js"));
-  const version = createHash("sha256").update(bundle).update(snapshot).digest("hex").slice(0, 12);
+  const assetPaths = [
+    "assets/css/tokens.css",
+    "assets/css/layout.css",
+    "assets/css/components.css",
+    "assets/css/responsive.css",
+    "assets/js/app.bundle.js",
+    "assets/data/snapshot.js",
+  ];
+  const hash = createHash("sha256");
+  for (const assetPath of assetPaths) hash.update(await readFile(path.join(siteRoot, assetPath)));
+  const version = hash.digest("hex").slice(0, 12);
   const indexPath = path.join(siteRoot, "index.html");
   const index = await readFile(indexPath, "utf8");
-  const versioned = index
-    .replace(/(assets\/data\/snapshot\.js)(?:\?v=[^"']*)?/, `$1?v=${version}`)
-    .replace(/(assets\/js\/app\.bundle\.js)(?:\?v=[^"']*)?/, `$1?v=${version}`);
+  const versioned = assetPaths.reduce((html, assetPath) => {
+    const escapedPath = assetPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return html.replace(new RegExp(`(${escapedPath})(?:\\?v=[^"']*)?`), `$1?v=${version}`);
+  }, index);
   await writeFile(indexPath, versioned, "utf8");
 }
 
