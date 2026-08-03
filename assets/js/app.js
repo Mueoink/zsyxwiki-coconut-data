@@ -69,8 +69,17 @@ loadData(false);
 async function loadData(manualRefresh) {
   visiblePlayerLimit = PLAYER_PAGE_SIZE;
   const previousData = getState().data;
-  setState({ status: "loading", error: null });
   const snapshot = getEmbeddedSnapshot();
+  const initialData = previousData || snapshot;
+  if (!previousData && snapshot) populateFaithFilter(refs.faithFilter, snapshot.players);
+  setState({
+    status: "loading",
+    error: null,
+    ...(initialData ? {
+      data: initialData,
+      dataMode: previousData ? getState().dataMode : "snapshot",
+    } : {}),
+  });
   if (window.location.protocol === "file:") {
     if (!snapshot) {
       setState({ status: "error", data: null, dataMode: null, error: "本地数据快照不存在" });
