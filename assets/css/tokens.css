@@ -23,10 +23,12 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
-  --content-width: 1180px;
+  --content-width: 1200px;
   color-scheme: light;
-  font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   font-synthesis: none;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 * {
@@ -132,7 +134,7 @@ select:focus-visible {
 }
 
 .button {
-  min-height: 42px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -140,8 +142,8 @@ select:focus-visible {
   padding: 0 17px;
   border: 1px solid transparent;
   border-radius: 11px;
-  font-size: 13px;
-  font-weight: 750;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;

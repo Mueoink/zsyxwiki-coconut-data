@@ -3,7 +3,7 @@
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -47,11 +47,11 @@
 .pulse-main small {
   margin-bottom: 6px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .pulse-main strong {
-  font-size: 23px;
+  font-size: 22px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.4px;
 }
@@ -71,7 +71,7 @@
 .pulse-meta dt,
 .pulse-meta dd {
   margin: 0;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .pulse-meta dt { color: var(--muted); }
@@ -125,7 +125,7 @@
 
 .summary-card small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .summary-card strong {
@@ -139,7 +139,7 @@
 .summary-card p {
   margin: 11px 0 0;
   color: var(--accent, var(--blue));
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .summary-card.is-gold { --accent: var(--gold); --accent-soft: #f5ead5; }
@@ -167,7 +167,7 @@
 .game-card-head span {
   padding: 4px 8px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   border-radius: 99px;
   background: #e8edf1;
 }
@@ -212,7 +212,7 @@
   justify-content: space-between;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .segmented-control {
@@ -309,9 +309,9 @@
   white-space: nowrap;
 }
 
-.ranking-player strong { font-size: 12px; }
-.ranking-player small { margin-top: 4px; color: var(--muted); font-size: 9px; }
-.ranking-value { margin-top: 7px; color: var(--gold); font-size: 12px; font-weight: 800; }
+.ranking-player strong { font-size: 13px; }
+.ranking-player small { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.ranking-value { margin-top: 6px; color: var(--gold); font-size: 12px; font-weight: 800; }
 
 .filter-bar {
   display: grid;
@@ -400,7 +400,7 @@
 .player-card-title p {
   margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .badges,
@@ -421,7 +421,7 @@
   border: 1px solid rgba(71, 86, 101, 0.12);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -450,11 +450,11 @@
   display: block;
 }
 
-.player-stats small { color: var(--muted); font-size: 8px; }
+.player-stats small { color: var(--muted); font-size: 10px; }
 .player-stats strong {
   margin-top: 4px;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -465,7 +465,7 @@
   justify-content: space-between;
   margin-top: 13px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .empty-state {
@@ -561,7 +561,7 @@
 
 .detail-stat small,
 .detail-stat strong { display: block; }
-.detail-stat small { color: var(--muted); font-size: 9px; }
+.detail-stat small { color: var(--muted); font-size: 10px; }
 .detail-stat strong { margin-top: 7px; font-size: 19px; }
 
 .detail-section {
@@ -581,7 +581,7 @@
 }
 
 .detail-section-head h3 { margin: 0; font-size: 15px; }
-.detail-section-head span { color: var(--muted); font-size: 9px; }
+.detail-section-head span { color: var(--muted); font-size: 10px; }
 
 .detail-games {
   display: grid;
@@ -599,7 +599,7 @@
 .detail-game strong { font-size: 12px; }
 .detail-game dl { display: grid; gap: 6px; margin: 10px 0 0; }
 .detail-game dl div { display: flex; justify-content: space-between; gap: 10px; }
-.detail-game dt, .detail-game dd { margin: 0; font-size: 9px; }
+.detail-game dt, .detail-game dd { margin: 0; font-size: 10px; }
 .detail-game dt { color: var(--muted); }
 .detail-game dd { font-weight: 750; }
 
@@ -609,7 +609,7 @@
   border: 1px solid #eadfc5;
   border-radius: 9px;
   background: #faf6eb;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .inventory-group + .inventory-group { margin-top: 14px; }
@@ -625,7 +625,7 @@
   border: 1px solid #e2e7ea;
   border-radius: 8px;
   background: #f0f3f5;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .level-tag {

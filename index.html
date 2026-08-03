@@ -38,7 +38,7 @@
           <a href="#players">玩家档案</a>
         </nav>
         <button id="refresh-button" class="button button-secondary" type="button">
-          <span aria-hidden="true">↻</span> 刷新数据
+          <span aria-hidden="true">↻</span><span class="refresh-label">刷新数据</span>
         </button>
       </header>
 
@@ -61,7 +61,7 @@
               <span id="connection-label">正在连接数据源</span>
             </div>
             <div class="pulse-main">
-              <small>当前数据版本</small>
+              <small id="data-version-label">当前数据版本</small>
               <strong id="data-version">—</strong>
             </div>
             <dl class="pulse-meta">
@@ -148,6 +148,23 @@
           </div>
         </section>
       </main>
+
+      <section class="version-switcher glass-panel" aria-labelledby="version-switcher-title">
+        <div class="version-switcher-copy">
+          <p class="eyebrow">HISTORICAL ARCHIVE</p>
+          <h2 id="version-switcher-title">回看历史数据版本</h2>
+          <p>填写官方源的 17 位历史版本号，读取该次发布时的完整公开数据。</p>
+        </div>
+        <form id="version-form" class="version-form">
+          <label for="history-version">历史版本号</label>
+          <div class="version-form-controls">
+            <input id="history-version" name="version" type="text" inputmode="numeric" autocomplete="off" maxlength="17" pattern="[0-9]{17}" placeholder="例如 20260803110006213">
+            <button class="button button-primary" type="submit">读取版本</button>
+            <button id="latest-version" class="button button-ghost" type="button">返回最新</button>
+          </div>
+          <p id="version-help">历史索引来自椰子壳官方数据源，不会改变或覆盖最新数据。</p>
+        </form>
+      </section>
 
       <footer class="site-footer">
         <div>

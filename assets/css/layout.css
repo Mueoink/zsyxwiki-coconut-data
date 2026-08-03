@@ -1,7 +1,7 @@
 .site-shell {
   width: min(calc(100% - 36px), var(--content-width));
   margin: 0 auto;
-  padding: 20px 0 34px;
+  padding: 18px 0 36px;
 }
 
 .site-header {
@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   padding: 10px 13px 10px 18px;
   border-radius: 18px;
 }
@@ -42,13 +42,14 @@
 
 .brand strong {
   font-size: 15px;
+  line-height: 1.35;
   letter-spacing: 0.4px;
 }
 
 .brand small {
   margin-top: 3px;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1.3px;
 }
 
@@ -82,12 +83,12 @@
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-  gap: 54px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(310px, 0.75fr);
+  gap: clamp(34px, 5vw, 62px);
   align-items: center;
-  min-height: 510px;
+  min-height: 500px;
   margin-top: 22px;
-  padding: 58px 62px;
+  padding: clamp(42px, 5vw, 62px);
   overflow: hidden;
   border-radius: 24px;
 }
@@ -132,10 +133,10 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-family: "Songti SC", "Noto Serif SC", serif;
-  font-size: clamp(40px, 5vw, 67px);
+  font-size: clamp(42px, 5vw, 64px);
   font-weight: 800;
   line-height: 1.17;
-  letter-spacing: 1px;
+  letter-spacing: 0.02em;
 }
 
 .hero h1 span {
@@ -151,7 +152,7 @@
   margin: 24px 0 0;
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.9;
+  line-height: 1.85;
 }
 
 .hero-actions {
@@ -169,11 +170,11 @@
 }
 
 .page-section {
-  padding-top: 78px;
+  padding-top: 72px;
 }
 
 .section-panel {
-  margin-top: 78px;
+  margin-top: 72px;
   padding: 32px;
   border-radius: 22px;
 }
@@ -193,7 +194,8 @@
 .section-heading h2 {
   margin: 0;
   font-family: "Songti SC", "Noto Serif SC", serif;
-  font-size: 32px;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.25;
   letter-spacing: 1px;
 }
 
@@ -237,20 +239,79 @@
   min-width: 220px;
 }
 
+.version-switcher {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(420px, 1.28fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-top: 82px;
+  padding: 30px 34px;
+  border-radius: 22px;
+}
+
+.version-switcher h2 {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.version-switcher-copy > p:last-child {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.version-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.version-form-controls {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto auto;
+  gap: 8px;
+}
+
+.version-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+#version-help {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#version-help.is-error { color: #a44f55; }
+
 .site-footer {
   display: flex;
   justify-content: space-between;
   gap: 30px;
-  margin-top: 84px;
+  margin-top: 34px;
   padding: 25px 4px 8px;
   color: var(--muted);
   border-top: 1px solid var(--line-strong);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .site-footer strong {
   color: var(--ink-soft);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .site-footer p {
