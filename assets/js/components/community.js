@@ -1,7 +1,7 @@
 import { element, replaceChildren } from "../core/dom.js";
 import { formatCompactNumber, formatNumber, formatPercent } from "../core/format.js";
 
-export function renderCommunity(target, players) {
+export function renderCommunity(target, players, aggregate) {
   const supporters = players.filter((player) => player.support && (
     player.support.totalContribution > 0 || player.support.orderCount > 0
   ));
@@ -27,16 +27,27 @@ export function renderCommunity(target, players) {
     (sum, player) => sum + (player.collection?.totalCollected || 0),
     0,
   );
+  const supportStats = aggregate?.support || {
+    supporters: supporters.length,
+    totalContribution,
+    orderCount: supporters.reduce((sum, player) => sum + player.support.orderCount, 0),
+  };
+  const clubStats = aggregate?.club || {
+    members: clubMembers,
+    renewalCount: renewals,
+    goldContributed,
+    scoreContributed,
+  };
 
   replaceChildren(target, [
-    communityCard("爱发电支持", "is-support", formatNumber(supporters.length), "位公开支持者", [
-      ["累计公开贡献", `¥ ${formatNumber(totalContribution)}`],
-      ["已确认订单", formatNumber(supporters.reduce((sum, player) => sum + player.support.orderCount, 0))],
+    communityCard("爱发电支持", "is-support", formatNumber(supportStats.supporters), "位累计支持者", [
+      ["累计贡献", `¥ ${formatNumber(supportStats.totalContribution)}`],
+      ["已确认订单", formatNumber(supportStats.orderCount)],
     ]),
-    communityCard("椰子水俱乐部", "is-club", formatNumber(clubMembers), "位当前会员", [
-      ["累计续费", `${formatNumber(renewals)} 次`],
-      ["贡献金币", formatCompactNumber(goldContributed)],
-      ["贡献登神分", formatCompactNumber(scoreContributed)],
+    communityCard("椰子水俱乐部", "is-club", formatNumber(clubStats.members), "位当前会员", [
+      ["累计续费", `${formatNumber(clubStats.renewalCount)} 次`],
+      ["贡献金币", formatCompactNumber(clubStats.goldContributed)],
+      ["贡献登神分", formatCompactNumber(clubStats.scoreContributed)],
     ]),
     communityCard("玩家图鉴", "is-collection", formatPercent(averageCollectionRate), "平均点亮进度", [
       ["累计点亮记录", formatNumber(collectedEntries)],

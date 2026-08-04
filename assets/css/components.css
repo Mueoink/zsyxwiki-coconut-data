@@ -692,6 +692,28 @@
 .collection-items span { padding: 4px 7px; color: #5c6d68; border-radius: 7px; background: #edf4f1; font-size: 10px; }
 .collection-items small { color: var(--muted); font-size: 10px; }
 
+.collection-highlight-grid { display: grid; gap: 10px; }
+.collection-highlight-group {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.66);
+}
+.collection-highlight-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.collection-highlight-head strong { color: var(--ink); font-size: 12px; }
+.collection-highlight-head span { color: var(--muted); font-size: 10px; }
+.collection-highlight-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.collection-highlight-items span {
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 650;
+}
+.collection-highlight-items .is-collected { color: #2f725a; border-color: #b9ddcf; background: #e7f5ef; }
+.collection-highlight-items .is-locked { color: #9a4f55; border-color: #ecc7ca; background: #fbecee; }
+.collection-highlight-items small { color: var(--muted); font-size: 10px; }
+
 .detail-game {
   padding: 12px;
   border: 1px solid var(--line);

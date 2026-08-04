@@ -124,7 +124,7 @@ function render(state) {
   refs.sourceName.textContent = manifest.source?.name || "椰子水Bot数据";
 
   renderOverview(refs.summaryGrid, refs.gameGrid, state.data);
-  renderCommunity(refs.communityGrid, players);
+  renderCommunity(refs.communityGrid, players, state.data.summary?.community);
   updateRankingTabs(state.filters.ranking);
   renderRanking(
     refs.rankingContent,

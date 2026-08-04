@@ -115,28 +115,31 @@ function communitySection(player) {
   const collection = player.collection || {};
   const collectionTotal = (collection.normalTotal || 0) + (collection.limitedTotal || 0);
   const collectionRate = collectionTotal > 0 ? (collection.totalCollected || 0) / collectionTotal : 0;
-  const categoryContents = (collection.categories || []).map((category) =>
-    element("article", { className: "collection-category" }, [
-      element("div", { className: "collection-category-head" }, [
-        element("strong", { text: category.name }),
-        element("span", {
-          text: `常规 ${formatNumber(category.collected)}/${formatNumber(category.total)} · 限定 ${formatNumber(category.limitedCollected)}/${formatNumber(category.limitedTotal)}`,
-        }),
+  const highlightGroups = ["SP/SSS", "限定", "彩蛋"].map((group) => {
+    const items = (collection.highlights || []).filter((item) => item.group === group);
+    const collected = items.filter((item) => item.collected).length;
+    return element("article", { className: "collection-highlight-group" }, [
+      element("div", { className: "collection-highlight-head" }, [
+        element("strong", { text: group }),
+        element("span", { text: `${formatNumber(collected)}/${formatNumber(items.length)} 已点亮` }),
       ]),
-      element("div", { className: "collection-items" }, category.items?.length
-        ? category.items.map((item) => element("span", { text: item }))
-        : [element("small", { text: "暂无点亮条目" })]),
-    ]));
+      element("div", { className: "collection-highlight-items" }, items.length
+        ? items.map((item) => element("span", {
+          className: item.collected ? "is-collected" : "is-locked",
+          text: `${item.collected ? "✓" : "×"} ${item.name}`,
+        }))
+        : [element("small", { text: "暂无此类图鉴" })]),
+    ]);
+  });
 
   return section("社区与收藏", "公开贡献记录", [
     element("div", { className: "detail-community-grid" }, [
       detailCommunityCard("爱发电支持", support ? [
         ["累计贡献", `¥ ${formatNumber(support.totalContribution)}`],
         ["确认订单", `${formatNumber(support.orderCount)} 笔`],
-        ["椰子水奖励", support.coconutRewardClaimed ? "已领取" : "未领取"],
-        ["WIKI贡献资格", support.wikiQualified ? "已获得" : "未获得"],
+        ["椰子水股份", support.coconutRewardClaimed ? "股东" : "未持有"],
       ] : [["支持记录", "暂无公开记录"]]),
-      detailCommunityCard("俱乐部记录", [
+      detailCommunityCard("椰子水俱乐部", [
         ["当前状态", club.isMember ? "会员" : "非会员"],
         ["累计续费", `${formatNumber(club.renewalCount)} 次`],
         ["贡献金币", formatNumber(club.goldContributed)],
@@ -152,9 +155,7 @@ function communitySection(player) {
     element("div", { className: "collection-progress", attrs: { "aria-label": `图鉴完成度 ${percent(collectionRate)}` } }, [
       element("span", { attrs: { style: `width:${Math.max(0, Math.min(100, collectionRate * 100))}%` } }),
     ]),
-    element("div", { className: "collection-category-grid" }, categoryContents.length
-      ? categoryContents
-      : [element("span", { className: "badge", text: "暂无公开图鉴信息" })]),
+    element("div", { className: "collection-highlight-grid" }, highlightGroups),
   ]);
 }
 
